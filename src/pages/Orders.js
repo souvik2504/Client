@@ -421,7 +421,7 @@ const Orders = () => {
 
   if (!isAuthenticated) {
     return (
-      <div className="container mx-auto px-4 py-8 text-center bg-gray-50 dark:bg-gray-900 min-h-screen transition-colors">
+      <div className="container mx-auto px-4 py-8 text-center bg-gray-200 dark:bg-gray-900 min-h-screen transition-colors">
         <div className="max-w-md mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-md p-8 transition-colors">
           <Package className="w-16 h-16 text-gray-400 dark:text-gray-500 mx-auto mb-4" />
           <h2 className="text-xl font-bold text-gray-800 dark:text-white mb-2">Access Required</h2>
@@ -439,7 +439,7 @@ const Orders = () => {
 
   return (
     <PageLoader loading={loading} text="Loading your orders...">
-      <div className="container mx-auto px-4 py-8 bg-gray-50 dark:bg-gray-900 min-h-screen transition-colors">
+      <div className="container mx-auto px-4 py-8 bg-gray-200 dark:bg-gray-900 min-h-screen transition-colors">
         <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-8">My Orders</h1>
 
         {orders.length === 0 ? (
@@ -528,7 +528,7 @@ const Orders = () => {
                 <div className="border-t dark:border-gray-700 pt-4 mb-4">
                   <div className="space-y-4">
                     {order.orderItems.map((item, index) => (
-                      <div key={index} className="flex items-center justify-between bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                      <div key={index} className="flex items-center justify-between bg-gray-200 dark:bg-gray-700 p-4 rounded-lg">
                         <div className="flex items-center space-x-3">
                           <div className="flex-shrink-0 w-16 h-16 bg-gray-100 dark:bg-gray-600 rounded overflow-hidden">
                             <Link 
@@ -797,7 +797,7 @@ const Orders = () => {
                     setReturnReason('');
                     setReturnDetails('');
                   }}
-                  className="flex-1 px-4 py-2 text-gray-600 dark:text-gray-400 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                  className="flex-1 px-4 py-2 text-gray-600 dark:text-gray-400 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
                 >
                   Cancel
                 </button>
@@ -838,7 +838,7 @@ const Orders = () => {
                   <div className="space-y-6">
                     {/* Order Summary */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                      <div className="bg-gray-200 dark:bg-gray-700 p-4 rounded-lg">
                         <h3 className="font-semibold text-gray-800 dark:text-white mb-2">Order Info</h3>
                         <p className="text-sm text-gray-600 dark:text-gray-400">
                           Order ID: #{selectedOrder._id.slice(-8)}
@@ -853,7 +853,7 @@ const Orders = () => {
                         </p>
                       </div>
 
-                      <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                      <div className="bg-gray-200 dark:bg-gray-700 p-4 rounded-lg">
                         <h3 className="font-semibold text-gray-800 dark:text-white mb-2">Payment Info</h3>
                         <p className="text-sm text-gray-600 dark:text-gray-400">
                           Method: {selectedOrder.paymentMethod.toUpperCase()}
@@ -866,7 +866,7 @@ const Orders = () => {
                         </p>
                       </div>
 
-                      <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                      <div className="bg-gray-200 dark:bg-gray-700 p-4 rounded-lg">
                         <h3 className="font-semibold text-gray-800 dark:text-white mb-2">Delivery Info</h3>
                         <p className="text-sm text-gray-600 dark:text-gray-400">
                           Status: {selectedOrder.isDelivered ? 'Delivered' : 'Not Delivered'}
@@ -880,7 +880,7 @@ const Orders = () => {
                     </div>
 
                     {/* Shipping Address */}
-                    <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                    <div className="bg-gray-200 dark:bg-gray-700 p-4 rounded-lg">
                       <h3 className="font-semibold text-gray-800 dark:text-white mb-3 flex items-center">
                         <MapPin className="w-4 h-4 mr-2" />
                         Shipping Address
@@ -911,7 +911,7 @@ const Orders = () => {
                       <h3 className="font-semibold text-gray-800 dark:text-white mb-4">Order Items</h3>
                       <div className="space-y-4">
                         {selectedOrder.orderItems.map((item, index) => (
-                          <div key={index} className="flex items-center space-x-4 bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                          <div key={index} className="flex items-center space-x-4 bg-gray-200 dark:bg-gray-700 p-4 rounded-lg">
                             <div className="flex-shrink-0 w-16 h-16 bg-gray-200 dark:bg-gray-600 rounded overflow-hidden">
                               <img
                                 src={item.image || '/placeholder-tshirt.jpg'}
@@ -946,7 +946,7 @@ const Orders = () => {
 
                     {/* Payment Details */}
                     {selectedOrder.paymentResult && (
-                      <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                      <div className="bg-gray-200 dark:bg-gray-700 p-4 rounded-lg">
                         <h3 className="font-semibold text-gray-800 dark:text-white mb-3 flex items-center">
                           <CreditCard className="w-4 h-4 mr-2" />
                           Payment Details
@@ -972,9 +972,9 @@ const Orders = () => {
                     )}
 
                     {/* Order Total Breakdown */}
-                    <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                    <div className="bg-gray-200 dark:bg-gray-700 p-4 rounded-lg">
                       <h3 className="font-semibold text-gray-800 dark:text-white mb-3">Order Summary</h3>
-                      <div className="space-y-2 text-sm">
+                      <div className="space-y-2 text-sm text-gray-900 dark:text-white">
                         <div className="flex justify-between">
                           <span>Subtotal:</span>
                           <span>₹{(selectedOrder.totalPrice - (selectedOrder.totalPrice >= 599 ? 0 : 70)).toFixed(2)}</span>
@@ -1051,7 +1051,7 @@ const Orders = () => {
                     setOrderToCancel(null);
                     setCancelReason('');
                   }}
-                  className="flex-1 px-4 py-2 text-gray-600 dark:text-gray-400 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                  className="flex-1 px-4 py-2 text-gray-600 dark:text-gray-400 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
                 >
                   Keep Order
                 </button>

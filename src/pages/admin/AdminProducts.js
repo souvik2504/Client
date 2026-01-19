@@ -125,6 +125,46 @@ const AdminProducts = () => {
     setFormData({ ...formData, variants: updatedVariants });
   };
 
+  const analyzeWithAI = async (imageFile) => {
+    try {
+      const aiFormData = new FormData();
+      aiFormData.append('image', imageFile);
+
+      toast.loading('AI analyzing product image...');
+
+      const response = await axios.post('/api/ai/analyze-product-image', aiFormData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
+
+      const ai = response.data;
+      const defaultSizes = ['S','M','L','XL'];
+
+      setFormData(prev => ({
+        ...prev,
+        name: ai.name || prev.name,
+        description: ai.description || prev.description,
+        category: ai.category || prev.category,
+        variants: ai.colors
+        ? defaultSizes.flatMap(size =>
+            ai.colors.map(color => ({
+              size,
+              color,
+              stock: 0
+            }))
+          )
+        : prev.variants
+      }));
+
+      toast.dismiss();
+      toast.success('AI filled product details');
+
+    } catch (err) {
+      toast.dismiss();
+      toast.error('AI analysis failed');
+    }
+  };
+
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -483,9 +523,17 @@ const AdminProducts = () => {
             
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Images Upload */}
-              <ImageUpload
+              {/* <ImageUpload
                 images={formData.images}
                 onImagesChange={(images) => setFormData({ ...formData, images })}
+                maxImages={5}
+              /> */}
+              <ImageUpload
+                images={formData.images}
+                onImagesChange={(images) => {
+                  setFormData({ ...formData, images });
+                  if (images[0]?.file) analyzeWithAI(images[0].file);
+                }}
                 maxImages={5}
               />
 
